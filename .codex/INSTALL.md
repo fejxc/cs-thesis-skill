@@ -6,7 +6,7 @@
 
 1. **克隆仓库：**
    ```bash
-   git clone https://github.com/SiweiPro/cs-thesis-skill.git ~/.agents/repos/cs-thesis-skill
+   git clone -b zstu-master-word https://github.com/fejxc/cs-thesis-skill.git ~/.agents/repos/cs-thesis-skill
    ```
 
 2. **创建技能符号链接（macOS / Linux）：**

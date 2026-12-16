@@ -33,17 +33,8 @@ REQUIRED_FILES = [
 ]
 
 EXPECTED_SKILLS = [
-    "using-cs-thesis",
-    "thesis-brainstorming",
-    "thesis-title",
-    "thesis-outline",
-    "thesis-overview-figure",
-    "thesis-chapter-problem-figure",
-    "thesis-chapter-method-figure",
-    "thesis-related-work",
-    "thesis-intro-writing",
-    "thesis-method-writing",
-    "thesis-experiment-writing",
+    "thesis-writing-master",
+    "thesis-figures-master",
 ]
 
 PRIVACY_PATTERNS = [

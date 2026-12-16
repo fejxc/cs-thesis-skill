@@ -1,0 +1,67 @@
+{
+  "slides": [
+    {
+      "layout": "matrix_2x3",
+      "title": "关键问题：流式负载动态漂移与长程状态依赖捕捉难",
+      "top_links": ["静态假设\n失效", "窗口截断\n丢史"],
+      "vertical_links": ["演化难捕捉", "依赖易丢失"],
+      "bottom_links": ["动态微调", "递推记忆"],
+      "top_left": {
+        "heading": "问题一：负载分布动态漂移",
+        "visual": {
+          "type": "distribution_drift",
+          "labels": ["早期负载 P_{t}", "当前负载 P_{t+k}"],
+          "note": "实时分布偏移"
+        },
+        "caption": "静态参数难适应时变分布"
+      },
+      "top_center": {
+        "heading": "传统方法局限",
+        "dashed": false,
+        "visual": {
+          "type": "tags",
+          "items": ["离线静态训练 · 参数僵化", "固定滑窗截断 · 遗忘早期状态"]
+        },
+        "caption": "顾此失彼 · 精度退化"
+      },
+      "top_right": {
+        "heading": "问题二：跨时段长程依赖",
+        "visual": {
+          "type": "long_range_chain",
+          "nodes": ["t_{1}", "t_{2}", "...", "t_{k}", "t_{T}"],
+          "note": "长跨度关键线索被截断"
+        },
+        "caption": "全量拼接导致显存与延迟爆炸"
+      },
+      "bottom_left": {
+        "heading": "难点一：上下文断裂与状态失配",
+        "visual": {
+          "type": "context_break",
+          "left_label": "历史窗口状态",
+          "right_label": "当前决策窗口",
+          "note": "上下文断裂"
+        },
+        "caption": "跨窗口衔接缺失"
+      },
+      "bottom_center": {
+        "heading": "本文解决方案",
+        "dashed": false,
+        "visual": {
+          "type": "tags",
+          "items": ["在线演化感知增量优化", "低开销递归记忆压缩传递"]
+        },
+        "caption": "统一兼顾实时适应与长程记忆"
+      },
+      "bottom_right": {
+        "heading": "难点二：样本拆分与权重失衡",
+        "visual": {
+          "type": "tilted_balance",
+          "left_label": "长序列（3 份）",
+          "right_label": "短序列（1 份）",
+          "note": "优化权重失衡"
+        },
+        "caption": "长短轨迹梯度贡献偏斜"
+      }
+    }
+  ]
+}

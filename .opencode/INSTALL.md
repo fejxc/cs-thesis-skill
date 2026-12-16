@@ -1,10 +1,10 @@
-# Installing CS Thesis Skill for OpenCode
+# Installing CS Thesis Skill (fork) for OpenCode
 
 ## 安装步骤
 
 1. **克隆仓库：**
    ```bash
-   git clone https://github.com/SiweiPro/cs-thesis-skill.git ~/.agents/repos/cs-thesis-skill
+   git clone -b zstu-master-word https://github.com/<your-fork>/cs-thesis-skill.git ~/.agents/repos/cs-thesis-skill
    ```
 
 2. **链接技能目录：**
@@ -17,7 +17,8 @@
    ```
 
 3. **在对话中触发技能：**
-   - “帮我梳理计算机博士论文的主线和递进逻辑” → `thesis-brainstorming`
-   - “帮我定一个不超过22字的毕业论文题目并排雷” → `thesis-title`
-   - “帮我设计计算机硕士/博士论文纯三级目录框架” → `thesis-outline`
-   - “帮我生成可编辑的毕业论文研究内容总图” → `thesis-overview-figure`
+   - "帮我梳理硕士论文的主线和递进逻辑" → `thesis-writing-master`（S0）
+   - "帮我定一个不超过23字的硕士学位论文题目并排雷" → `thesis-writing-master`（S1）
+   - "帮我设计硕士论文纯三级目录框架" → `thesis-writing-master`（S2）
+   - "帮我生成可编辑的毕业论文研究内容总图" → `thesis-figures-master`（工作流 A）
+   - "画第 3 章关键问题图/方法框架图/实验结果图" → `thesis-figures-master`（工作流 B/C/D）

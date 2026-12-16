@@ -1,0 +1,79 @@
+{
+  "slide_title": "自适应多轮演化蒸馏方法框架（示例）",
+  "feedback_loop_title": "双粒度显著性加权在线优化闭环",
+  "input_node_label": "输入节点 u",
+  "left_panel": {
+    "title": "面向动态结构演化的多轮递推推理链",
+    "chain_bar_label": "多轮递推推理链 · c_r = (ŷ^(r-1), N_u(t_r))",
+    "steps": [
+      {
+        "step_label": "步骤0 · t₁",
+        "summary": "初始局部邻域\n历史交互稀疏",
+        "chip": "轮次 1 · ŷ^(1)",
+        "highlight": false
+      },
+      {
+        "step_label": "步骤1 · t₂",
+        "summary": "稳态关系延续\n语义特征平滑",
+        "chip": "轮次 2 · ŷ^(2)",
+        "highlight": false
+      },
+      {
+        "step_label": "步骤2 · t₃",
+        "summary": "关键语义转折\n邻域结构演化 ↑",
+        "chip": "轮次 3 · ŷ^(3)",
+        "highlight": true
+      },
+      {
+        "step_label": "步骤3 · t₄",
+        "summary": "新稳态收敛\n联合轨迹输出",
+        "chip": "轮次 4 · ŷ^(4)",
+        "highlight": false
+      }
+    ]
+  },
+  "middle_models": {
+    "student_title": "可训练策略模型",
+    "student_sub": "π_θ · 在线前向",
+    "teacher_title": "冻结教师模型",
+    "teacher_sub": "π_T · 分布打分",
+    "shared_pill": "共享在线轨迹 ŷ",
+    "align_title": "词元级分布对齐",
+    "align_pill": "反向 KL 散度对齐"
+  },
+  "right_panel": {
+    "title": "双粒度显著性加权优化",
+    "card1_title": "① 阶段级：结构演化加权",
+    "card1_badge": "阶段粒度",
+    "card1_tag": "演化强度加权",
+    "card1_bars": [
+      {"label": "t₁", "height": 0.28, "peak": false},
+      {"label": "t₂", "height": 0.44, "peak": false},
+      {"label": "t₃", "height": 0.88, "peak": true},
+      {"label": "t₄", "height": 0.56, "peak": false}
+    ],
+    "card2_title": "② 词元级：语义转折加权",
+    "card2_badge": "词元粒度",
+    "card2_tag": "相对交叉熵比",
+    "card2_tokens": [
+      {"text": "在", "level": 0},
+      {"text": "t₃", "level": 0},
+      {"text": "阶段", "level": 1},
+      {"text": "行为", "level": 2},
+      {"text": "明显", "level": 3},
+      {"text": "转折", "level": 4}
+    ],
+    "card3_title": "③ 双粒度融合与目标函数",
+    "baseline_label": "均匀基线 ✗",
+    "baseline_sub": "等权均值",
+    "method_label": "本文方法 ✓",
+    "method_sub": "双粒度聚焦",
+    "loss_text": "L(θ) = (1/L) Σ w̃_(r,k) · D_KL( π_θ || π_T )"
+  },
+  "legend": [
+    "蓝色模块：可训练策略与自滚出步骤",
+    "浅冷灰框：冻结教师/参考模型 (❄️)",
+    "暖红高亮：高演化阶段与关键转折词元",
+    "绿色虚线：双粒度加权梯度更新闭环"
+  ]
+}

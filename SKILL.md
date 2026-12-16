@@ -1,41 +1,53 @@
 ---
 name: cs-thesis-skill
-description: Use when planning, structuring, titling, or diagramming a Computer Science Master's or PhD thesis (计算机相关专业硕士/博士毕业论文) — routes to thesis brainstorming, title formulation, outline architecture, and editable overview figure generation.
+description: Use when planning, structuring, titling, writing, or diagramming a Chinese CS Master's thesis (计算机硕士学位论文) for the ZSTU Word flow (浙江理工大学) — routes to thesis-writing-master (主线/定题/定纲/各章写作/文献核验/一致性) and thesis-figures-master (总图/关键问题图/方法图/实验矢量图). Master's-only fork; Word formatting lands via zstu-thesis-docx-skill.
 ---
 
-# 计算机硕博毕业论文写作助手 (CS Thesis Skill)
+# 计算机硕士学位论文写作助手 — 浙理工 Word 版 (`cs-thesis-skill` fork)
 
-面向**计算机科学与技术、软件工程、人工智能、网络空间安全等计算机相关专业硕士/博士学位论文**的模块化 Agent Skill 体系。
+> **本仓库为 [SiweiPro/cs-thesis-skill](https://github.com/SiweiPro/cs-thesis-skill) 的硕士定制 fork**：
+> - 只保留**硕士**场景（2~3 项工作、5~6 章制），移除全部博士专属内容与体量假设；
+> - 写作类模块从 LaTeX/Overleaf 流程改造为**中文 Word 流程**（LaTeX 专属手段已剥离为等价 Word 建议）；
+> - 原分散的绘图/写作技能**各合并为一个总技能**，并对接 [zstu-thesis-docx-skill](https://github.com/fejxc/zstu-thesis-docx-skill)（浙理工格式落地与核查）。
+> 上游新增模块可按需 cherry-pick 回本 fork。
 
-本仓库不是泛化的句子润色提示词集合，而是围绕中文计算机学位论文**盲审防御、架构统一性、术语严谨性与可编辑学术制图**沉淀出的工程化协作流程。
+## 两大技能
+
+| 技能 | 路径 | 职责 |
+|------|------|------|
+| `thesis-writing-master` | `skills/thesis-writing-master/SKILL.md` | **写作全流程**：S0 主线头脑风暴 → S1 定题 → S2 定纲（纯三级目录/四重镜像）→ S4 相关工作与文献实查 → S5 绪论 → S7 方法章（X.1–X.2）→ S8 实验章（X.3–X.4）→ S9 总结/摘要/全文一致性终检 |
+| `thesis-figures-master` | `skills/thesis-figures-master/SKILL.md` | **四类配图**：A 研究总图（.pptx/.drawio）、B 关键问题图、C 方法框架图、D 实验矢量图（matplotlib 统一宋体+Times 配方），对接浙理工图题/编号规范 |
+
+**格式落地**：样式/三线表/图题/公式编号/GB-T 7714 排版与核查由 **zstu-thesis-docx-skill**（`~/.agents/skills/zstu-thesis-docx-skill/`）执行，最终以 `python3 scripts/check_zstu_format.py 论文.docx` 通过为准。
+
+## 阶段路由（写作顺序，禁跳步）
+
+```text
+[S0] thesis-writing-master 头脑风暴 ─▶ [S1] 定题 ─▶ [S2] 定纲 ─▶ [S3] thesis-figures-master 研究总图
+     ─▶ [S4] 第2章相关工作+文献实查 ─▶ [S5] 第1章绪论
+     ─▶ [S6] thesis-figures-master 各章配图（B/C/D）
+     ─▶ [S7] 方法章 X.1–X.2 ─▶ [S8] 实验章 X.3–X.4 ─▶ [S9] 总结/摘要/一致性终检 + zstu 格式核查
+```
+
+各阶段验收门禁见 `skills/thesis-writing-master/references/` 各文档末节与 `plan-template/stage-gates.md`。
 
 ## 核心原则
 
-1. **主线先于成文**：先打通 2–4 项子工作之间的递进逻辑与第一性原理必要性，绝不做“几篇小论文生硬拼接”。
-2. **盲审视角前置**：从大同行与小同行双重视角提前排雷（标题歧义、概念越界、维度错位、缺乏方法论深度）。
-3. **口径全仓唯一**：论文总题目、研究内容小节标题、框架依据文档、研究总图文字四处严格锁定、零偏差同步。
-4. **图表原生可编辑**：毕业论文总图与机理图优先生成原生可编辑的 `.pptx` / `.drawio` 矢量源文件，拒绝无法修改文字的纯位图和卡通化风格。
+1. **主线先于成文**：先打通 2~3 项子工作的递进逻辑与双侧必要性论证，绝不做小论文生硬拼接；
+2. **盲审视角前置**：大小同行双视角排雷（标题歧义、概念越界、维度错位、方法演进谬误）；
+3. **口径全仓唯一**：`论文标题.md` 与 `毕业论文框架.md` 是唯一口径源，正文、图（含 JSON 配置）、目录三处零偏差同步；
+4. **图表原生可编辑**：框图一律 `.pptx`/`.drawio` 矢量源文件，实验图 matplotlib 矢量 PDF，拒绝带文字位图；
+5. **文献零编造**：全部引用经 `scripts/verify_bib_references.py` 四源实查；
+6. **格式分工**：写作管内容，绘图管图源，zstu-thesis-docx-skill 管落地——互不越权。
 
-## 当前已实现技能（v0.7.0）
+## 论文项目初始化
 
-| 序号 | 技能名称 | 路径 | 适用阶段与核心产出 |
-|------|----------|------|--------------------|
-| 0 | `using-cs-thesis` | `skills/using-cs-thesis/SKILL.md` | 入口路由、阶段门禁与 Red Flags 约束 |
-| 1 | `thesis-brainstorming` | `skills/thesis-brainstorming/SKILL.md` | 零散论文盘点、统一主线凝练、递增难度阶梯、双侧必要性论证、关键科学问题提炼 |
-| 2 | `thesis-title` | `skills/thesis-title/SKILL.md` | 总题字数控制（≤20–23字）、单核统摄、术语排雷、大小同行审查、总分咬合测试、英文定题 |
-| 3 | `thesis-outline` | `skills/thesis-outline/SKILL.md` | 硕博差异化章节结构、纯三级目录体例、全篇镜像对称、方法章紧凑四节规范、《框架设计与材料依据.md》与 LaTeX 同步 |
-| 4 | `thesis-overview-figure` | `skills/thesis-overview-figure/SKILL.md` | 论文研究总图设计规范与自动化脚本（生成原生可编辑 `.pptx` + `.drawio` + 渲染自检闭环） |
-| 5 | `thesis-chapter-problem-figure` | `skills/thesis-chapter-problem-figure/SKILL.md` | 各章“关键问题（X.1）”配图：图+词组极简表达、原论文图忠实汉化、双轨可编辑 `.pptx` + `mid_results.pptx`、哑光深调方框与局部精准换肤 |
-| 6 | `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/SKILL.md` | 各章“方法框架（X.2）”配图：三轨构建法、衬线学术排版统一、图文并茂贡献放大、600 DPI STIX 公式嵌图、ECMA-376 `rPr` 排序修复与原子防损坏质检 |
-| 7 | `thesis-related-work` | `skills/thesis-related-work/SKILL.md` | 第2章《相关工作》撰写与第1章任务—方法同构 `✓/✗` 双表设计、正式博士语体与克制局限衔接、四源多 API 100% 真实文献核验（`verify_bib_references.py`）与编译质检闭环 |
-| 8 | `thesis-intro-writing` | `skills/thesis-intro-writing/SKILL.md` | 第1章《绪论》撰写与精调：同页着色双表、矢量 PDF 四象限递进图、三段式研究现状与挑战、首现高亮与“人话”机制阐述、一章一句防查重结构安排、PDF 控行/反短尾行与 Overleaf TeX Live 对标（`check_intro_quality.py`） |
-| 9 | `thesis-method-writing` | `skills/thesis-method-writing/SKILL.md` | 核心方法章（第3～6章 `X.1` 与 `X.2`）撰写与出版级打磨：单一命名与主因聚焦（含跨章同步）、开篇三步因果精准配引、去冗余/评估探针界定、水平通栏图 + `wraptable` 环绕表、原图缩放保真与多章无损合并、盲审级公式自检与“说人话”去黑话改写、单行紧凑表格与防掉行公式、PDF 寡尾行清零及 Overleaf Pull-Before-Push 验收 |
-| 10 | `thesis-experiment-writing` | `skills/thesis-experiment-writing/SKILL.md` | 核心方法章实验评估与小结（`X.3` 与 `X.4`）全链路撰写与重绘：与 `X.2` 零穿帮口径、全面企业脱敏与公开数据集规范、多数据集统一横置 `sidewaystable`（修复 `colortbl+multirow` 遮字与 `ulem` 下划线报错）、`Songti SC + Times New Roman` 中文矢量数据图重绘与案例 PPTX 高精汉化、多源 API 升级基线文献、`\FloatBarrier` 锁图与拼图填平 `\flushbottom` 留白、两段式本章小结 |
-
-## 推荐协作顺序
-
-```text
-[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure ──▶ [7] thesis-related-work ──▶ [8] thesis-intro-writing ──▶ [9] thesis-method-writing ──▶ [10] thesis-experiment-writing
+```bash
+bash <repo>/scripts/init_thesis_plan.sh /path/to/your-thesis
+# 生成 plan/thesis-overview.md、plan/progress.md、plan/stage-gates.md 与 figures/
 ```
 
-每完成一个阶段，都应回写到论文项目的 `plan/` 目录（或根目录核心文档）并由用户确认后再进入下一阶段。
+## 维护
+
+- 结构与引用完整性校验：`python3 scripts/check_skill_integrity.py`
+- 修改 skill 后同步更新本文件、`AGENTS.md`、`README.md` 与 `CHANGELOG.md`

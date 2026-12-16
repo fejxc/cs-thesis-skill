@@ -83,3 +83,14 @@ All notable changes to `cs-thesis-skill` will be documented in this file.
 - **Skill 4: `thesis-overview-figure`** — Editable-first thesis master overview diagram workflow with visual specification, JSON schema, and `scripts/generate_thesis_overview.py` supporting native editable `.pptx` and `.drawio` generation.
 - Project scaffolding templates (`plan-template/`), generic Master's/PhD diagram JSON examples (`templates/`), `scripts/init_thesis_plan.sh`, and `scripts/check_skill_integrity.py`.
 - Multi-platform adapter configs for Claude Code, Cursor, Codex, OpenCode, VS Code Copilot, and Gemini CLI.
+
+## [fork v1.0.0] — zstu-master-word 分支（硕士定制 fork）
+
+基于上游 v0.7.0 (d1b6f92) 的硕士定制改造：
+
+- **仅硕士**：移除博士体量假设（7 章制、4 项工作）与硕博差异化表述，聚焦硕士 2~3 项工作、5~6 章制；
+- **Word 流程**：写作类技能中的 LaTeX/Overleaf 专属手段（sidewaystable/wraptable/FloatBarrier/flushbottom 拼图/TeX Live 对标/Overleaf 协同）剥离，替换为 Word 等价建议与浙理工模板口径；
+- **技能合并**：11 个上游技能合并为 `thesis-writing-master`（写作全流程 S0–S9，8 份 references + 2 份模板）与 `thesis-figures-master`（四类配图工作流 A–D，7 份 references + 3 份 JSON 示例）；
+- **浙理工对接**：新增 `references/word-format-zstu.md` 明确三技能分工（本仓库管内容与图源，zstu-thesis-docx-skill 管格式落地与核查）；
+- **脚本保留**：`check_skill_integrity.py` 的 EXPECTED_SKILLS 更新为新技能清单；`check_intro_quality.py` 保留为可选文本体检（去第一人称/防查重 n-gram 检查与平台无关）；
+- 外围文档（README/README_EN/SKILL.md/AGENTS.md/CLAUDE.md/GEMINI.md/plan-template/INSTALL.md）全部按 fork 口径重写。

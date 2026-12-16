@@ -1,26 +1,27 @@
-# AGENTS.md — 计算机硕博毕业论文写作助手
+# AGENTS.md — 计算机硕士学位论文写作助手（浙理工 Word 版 fork）
 
-本仓库为面向计算机相关专业硕士/博士学位论文的模块化 Skill 仓库。当用户提出毕业论文规划、定题、目录重设计、框架优化、或研究总图绘制需求时，请先加载入口技能并按阶段路由执行。
+本仓库为 [SiweiPro/cs-thesis-skill](https://github.com/SiweiPro/cs-thesis-skill) 的硕士定制 fork（分支 `zstu-master-word`）：**仅硕士**（2~3 项工作、5~6 章制）、**中文 Word 流程**（LaTeX 手段已剥离）、写作与绘图各合并为一个总技能、对接 `zstu-thesis-docx-skill` 做浙理工格式落地。
+
+当用户提出毕业论文规划、定题、定纲、章节写作、配图或格式核查需求时，按下方路由加载对应技能执行。
 
 ## 技能清单
 
 | 技能 | 路径 | 用途 |
 |------|------|------|
-| `using-cs-thesis` | `skills/using-cs-thesis/SKILL.md` | 入口路由、阶段检查与约束门禁 |
-| `thesis-brainstorming` | `skills/thesis-brainstorming/SKILL.md` | 头脑风暴：主线凝练、递进逻辑、关键科学问题与盲审防御 |
-| `thesis-title` | `skills/thesis-title/SKILL.md` | 论文标题确定：字数控制、单核统摄、术语排雷与多方案评审 |
-| `thesis-outline` | `skills/thesis-outline/SKILL.md` | 毕业论文框架确定：硕博差异化结构、纯三级目录、设计依据文档 |
-| `thesis-overview-figure` | `skills/thesis-overview-figure/SKILL.md` | 毕业论文总图生成：三层纵轴对齐、强递进视觉、原生可编辑 `.pptx`/`.drawio` |
-| `thesis-chapter-problem-figure` | `skills/thesis-chapter-problem-figure/SKILL.md` | 各章“关键问题”配图：图+词组极简表达、原论文图汉化复用、双轨可编辑 `.pptx` + `mid_results.pptx` 与哑光精准换肤 |
-| `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/SKILL.md` | 各章“方法框架”配图：三轨分型构建、中英衬线质感统一、图文并茂贡献放大、STIX 高清公式、ECMA-376 `rPr` 修复与原子保存防损坏质检 |
-| `thesis-related-work` | `skills/thesis-related-work/SKILL.md` | 第2章《相关工作》与第1章任务—方法同构 `✓/✗` 双表：去“方法演进”误区、正式客观博士语体、100% 多 API 真实文献核验（`verify_bib_references.py`）与每改必编译质检 |
-| `thesis-intro-writing` | `skills/thesis-intro-writing/SKILL.md` | 第1章《绪论》撰写与精调：同页着色双表、矢量 PDF 四象限递进图、三段式挑战、首现高亮与“人话”机制改写、一章一句防查重结构安排、PDF 控行质检与 Overleaf TeX Live 对标（`check_intro_quality.py`） |
-| `thesis-method-writing` | `skills/thesis-method-writing/SKILL.md` | 核心方法章（`X.1` 与 `X.2`）撰写与出版级打磨：单一命名与主因聚焦（含跨章同步）、三步开篇因果与精准配引、去冗余/评估探针口径、水平通栏图 + `wraptable` 环绕表、原图缩放保真与多章无损合并、并行 `定义 X.3`、盲审级公式维度/掩码/前缀与可移植宏自检、全节“说人话”去黑话、紧凑单行表格与防掉行公式编号、防阻塞浮动与 PDF 寡尾行清零 |
-| `thesis-experiment-writing` | `skills/thesis-experiment-writing/SKILL.md` | 核心方法章实验评估与小结（`X.3` 与 `X.4`）撰写、重绘与出版级质检：与 `X.2` 口径零穿帮、企业全面脱敏与公开数据集规范、多数据集统一横置 `sidewaystable`（修复 `colortbl+multirow` 遮字与 `ulem` 下划线崩溃）、`Songti SC + Times New Roman` 中文矢量数据图重绘与案例 PPTX 汉化裁边、在线实查升级基线文献、`\FloatBarrier` 锁图与全景拼图填平 `\flushbottom` 留白及两段式本章小结 |
+| `thesis-writing-master` | `skills/thesis-writing-master/SKILL.md` | 写作全流程总技能：S0 头脑风暴（递进主线/科学问题/盲审防御）→ S1 定题（五铁律/术语排雷）→ S2 定纲（硕士 5/6 章制、纯三级、四重镜像）→ S4 相关工作（同构双表、100% 文献实查 `verify_bib_references.py`）→ S5 绪论（五步走/双表/三段式/防查重）→ S7 方法章（小论文改造/数学 7 项自检/去黑话）→ S8 实验章（脱敏/口径锁死/两段式小结）→ S9 总结、摘要与全文一致性终检。深度规则在 `references/`，模板在 `templates/` |
+| `thesis-figures-master` | `skills/thesis-figures-master/SKILL.md` | 绘图总技能：A 研究总图（JSON → 原生可编辑 `.pptx`/`.drawio`，`generate_thesis_overview.py`）；B 关键问题图（三骨架/视觉隐喻/原图汉化）；C 方法框架图（三轨构建/衬线统一/OOXML 保真，`method_pptx_toolkit.py`）；D 实验矢量图（matplotlib 宋体+Times+STIX 配方，四类防碰撞） |
 
 ## 执行规则
 
-1. **未完成前序确认不跳步**：未对齐研究主线和子工作盘点前，不直接生成最终目录或研究总图。
-2. **严格口径一致**：生成或更新总图前，必须读取最新的 `论文标题.md` / `毕业论文框架.md`（或 `plan/thesis-overview.md`），逐字核对标题与模块名称。
-3. **可编辑优先**：毕业论文总图默认使用 `scripts/generate_thesis_overview.py` 生成原生可编辑 `.pptx` 与 `.drawio`，严禁只输出带文字的静态位图。
-4. **维护校验**：新增或修改任何 skill 后，运行 `python3 scripts/check_skill_integrity.py` 验证结构与引用完整性。
+1. **未完成前序确认不跳步**：未对齐研究主线前不直接生成目录或总图；未定纲前不写章；
+2. **严格口径一致**：生成/更新总图与任何章节前，必须读取最新 `论文标题.md` / `毕业论文框架.md` 逐字核对；
+3. **可编辑优先**：框图一律原生 `.pptx`/`.drawio`，严禁只输出带文字的静态位图；
+4. **文献零编造**：引用必须过 `scripts/verify_bib_references.py`（DBLP/arXiv/OpenAlex/Crossref）；
+5. **格式分工**：写作与绘图不越权处理字体/样式/题注——插入与核查由 `zstu-thesis-docx-skill`（`~/.agents/skills/zstu-thesis-docx-skill/`）按浙理工模板执行，终检 `check_zstu_format.py`；
+6. **维护校验**：修改任何 skill 后运行 `python3 scripts/check_skill_integrity.py`，并同步本文件、`SKILL.md`、`README.md`、`CHANGELOG.md`。
+
+## 论文项目初始化
+
+```bash
+bash <repo>/scripts/init_thesis_plan.sh /path/to/your-thesis
+```
