@@ -2,6 +2,20 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [zstu-master-word] - 2026-12-19
+
+### Synced from upstream `v0.7.1` & `v0.7.2` (adapted for Master's + Chinese Word flow)
+- **`skills/thesis-writing-master/references/experiment-chapter-rules.md`**:
+  - Added unreproducible-task pruning & reverse `X.2` cleanup rule (sync `X.2.1` / `X.2.5` + outline when dropping private industrial tasks).
+  - Added Word-adapted table layout tips: portrait full-width tinted group-banner rows for `>20`-row main tables (avoiding landscape clipping), single-page twin Case Study trajectory table packing (eliminating half-page blanks / orphan `X.4` pages), and adaptive column widths / lighter separators.
+  - Added **四维文字精修与"僵尸行"清零诊所** (4-point terminology cleanup, blogism & `呈……态势` removal, AI mechanical-counting cleanup, plain-Chinese anti-compression clinics including full-range-first & offline data-quality contrast, zero-line-growth case captions, and `≤8`-char short-tail orphan sweeping).
+- **`skills/thesis-figures-master/references/matplotlib-vector-recipe.md`**:
+  - Upgraded matplotlib CJK fallback to `font_manager.fontManager.addfont(SONGTI_PATH)` + `font.family = ["Times New Roman", "Songti SC"]`, with a `matplotlib 3.7` `$...$` + CJK mixing pitfall warning.
+  - Added source-figure faithful replication checklist (bar offsets, dataset-label typos, `np.random` RNG call order) and standalone modifiable Python archive convention.
+  - Added backbone-paired robustness color coding + markerless translucent dashed baselines.
+  - Upgraded ablation bar chart collision recipe to strictly symmetric centered `xlim(-0.85, n - 1 + 0.85)`, `bar_w = 0.84`, and external right-aligned white-bbox reference labels.
+- **Intentionally omitted (PhD/LaTeX-only)**: `sidewaystable` / `tabularx` TeX templates, `tectonic`, Overleaf `.textLayer` / Uppy / `Clear cache and recompile` rules, and upstream version-manifest bumps.
+
 ## [0.7.0] - 2026-12-16
 
 ### Added

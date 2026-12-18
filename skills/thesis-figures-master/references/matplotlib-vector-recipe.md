@@ -5,20 +5,32 @@
 严禁把原论文里字号参差、纯英文、不同配色的 `matplotlib` 导出 PDF 直接拼进中文学位论文。标准做法是**直接读取原绘图脚本中的真实数据数组**，按以下统一配置重新生成 300 DPI 纯矢量 PDF：
 
 ```python
+import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
+SONGTI_PATH = "/System/Library/Fonts/Supplemental/Songti.ttc"
+if os.path.exists(SONGTI_PATH):
+    font_manager.fontManager.addfont(SONGTI_PATH)
+
 plt.rcParams["pdf.fonttype"] = 42          # 嵌入 TrueType 矢量字体，拒绝 Type 3 锯齿
 plt.rcParams["ps.fonttype"] = 42
+plt.rcParams["font.family"] = ["Times New Roman", "Songti SC"]  # 列表逐字形回退，杜绝中文缺字告警
 plt.rcParams["axes.unicode_minus"] = False # 正常渲染负号
 plt.rcParams["mathtext.fontset"] = "stix"  # 数学公式采用 STIX，与 Times New Roman 完美融合
-
-zh_reg  = font_manager.FontProperties(fname="/System/Library/Fonts/Supplemental/Songti.ttc")
-en_reg  = font_manager.FontProperties(family="Times New Roman")
-en_bold = font_manager.FontProperties(family="Times New Roman", weight="bold")
 ```
+
+> **⚠️ `matplotlib 3.7` 中文 + LaTeX 数学混排避坑**：切忌在同一标签字符串中同时写 `$...$` 与汉字（如 `r"$\lambda_1$ 取值"` 或 `r"反向 KL $D_{\mathrm{KL}}$"`），STIX mathtext 解析器会接管整串字符导致中文全部变成方框！正确做法：纯数学坐标轴只写 `r"$\lambda_1$"`，中英混排图例/纵轴写作纯文本 `"平均反向 KL 散度（nats）"` 或 `"教师模型（27B）"`，即可实现 **0 告警、0 缺字**。
+
+**原论文风格忠实复刻与独立代码归档规范**：
+- 若要求"参考原论文 Figure X"，保留原图布局骨架与视觉风格，仅做三件事：① 替换为最新实验数据并完整展示全部数据集（如 `2×4` 全矩阵，绝不偷懒只画一半）；② 修复原代码历史 Bug（如柱组偏移、子图数据集名称张冠李戴的笔误，以及聚类散点图对 `np.random` RNG 调用次序的精确复现）；③ 统一中文字体与学术配色；
+- **独立代码目录镜像归档**：将全部绘图脚本按原论文子目录结构（如 `noise/`、`ablation/`、`parameter/`、`case_study/`）归档至独立代码文件夹，方便日后随时一键微调重出。
+
+**鲁棒性对比图"同骨架同色配对 + 基线去点虚线"法则**：
+- 同一子图内同时绘制多个骨架模型的"本文抗噪曲线"与"均匀/无加权基线"时，**同骨架共享同一高辨识色系**（如钢蓝 `#2B6CB0`、翡翠绿 `#2A8C6A`、珊瑚红 `#D64541`）；
+- **前景 vs 背景分层**：本文曲线用不透明实线 + 星标（`ls="-", marker="*", lw=2.2, alpha=0.98`）；对应基线用**同色半透明无数据点虚线**（`ls="--", lw=1.7, alpha=0.45`，不加 `marker`）退居背景，既一眼看清抗噪趋势，又能逐骨架量出领先幅度。
 
 **统一低饱和学术配色建议**：
 - 红/蓝/绿三指标柱状或折线主色：`#D95F59`（深标 `#A93226`）、`#4A89C7`（深标 `#1F5A96`）、`#43A074`（深标 `#1E6B47`）；
@@ -32,7 +44,7 @@ en_bold = font_manager.FontProperties(family="Times New Roman", weight="bold")
 | 图表类型 | 常见视觉碰撞坑 | 精准消除配方 |
 |---|---|---|
 | **气泡面积刻度图例 + 多面板散点曲线** | 左侧独立气泡刻度子图顶部标题（如 `累计词元量`）压到最大气泡顶部边缘 | 将 5 档气泡纵坐标下移收敛至 `[0.08, 0.65]`，标题置 `y=1.00` 与 `0.87`，留出 ≥0.12 垂直白空 |
-| **带水平参考线的消融柱状图** | ① 参考线数值贴在柱顶上方与某根高柱的数据标注相撞；② 参考线直接从数值文字中间穿过 | ① 将 `xlim` 右侧扩展约 `0.85` 单位作为**专用参考线数值区**，统一在 `x = N - 0.56` 处左对齐书写并加纯白底框 `bbox=dict(facecolor="white", edgecolor="none", pad=1.2)`；② 若某根柱顶高度距顶部实线不足满幅的 `8%`，将该柱数据标注内收至柱顶内侧并加半透明白底框 |
+| **带水平参考线的消融柱状图** | ① 右侧偏大 `xlim` 使整排柱子偏左显瘦；② 参考线数值与高柱标注相撞或被参考线穿过 | ① 采用**严格对称居中** `xlim(-0.85, n - 1 + 0.85)` 与饱满柱宽 `bar_w = 0.84`；② 上/下水平参考线数值徽标统一右对齐置于图外侧并加纯白底框 `bbox=dict(facecolor="white", edgecolor="none", pad=1.2)`；③ 若柱顶距参考线过近，将该柱标注内收至柱顶内侧并加半透明白底框 |
 | **双 `y` 轴参数敏感性折线图** | 左右两轴默认量程导致 AUC 曲线与 Recall 曲线在右侧子图几乎重合，两组折点数值上下撞车 | 刻意拉错左右两轴 `ylim` 映射高度（如适当拉高右轴上限使 Recall 曲线稳稳位于 AUC 曲线下方），同时令上方曲线标注 `va="bottom"`（`+5.5pt`）、下方曲线标注 `va="top"`（`-13pt`） |
 | **双 `y` 轴分组柱状图 + 双基线虚线** | 红蓝两条“最强基线”参考线在纵向位置相近，若都右对齐写在同一侧会上下叠字 | 将左轴基线文字置左边界上方（`x=-0.42, ha="left", va="bottom"`），右轴基线文字置右边界下方（`x=N-0.58, ha="right", va="top"`），均配白底框 |
 
