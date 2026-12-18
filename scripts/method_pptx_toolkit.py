@@ -780,7 +780,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
 
     # 7-point custom block timeline arrow
     _add_block_arrow(slide, 1.54, 1.62, 7.56, 0.36, fill_rgb=C_POLICY_BG, line_rgb=C_BLUE_EDGE)
-    _add_textbox(slide, 4.30, 1.64, 2.10, 0.30, [("时序演化轨迹 t", 10.5, True, C_BLUE_EDGE)])
+    _add_textbox(slide, 3.80, 1.64, 3.10, 0.30, [(lp.get("timeline_label", "时序演化轨迹 t"), 10.5, True, C_BLUE_EDGE)])
 
     col_xs = [2.42, 4.34, 6.26, 8.18]
     for idx, step in enumerate(lp["steps"][:4]):
@@ -822,10 +822,19 @@ def cmd_demo(args: argparse.Namespace) -> int:
 
     # Bottom mini graph snapshots inside blush panel (x=3.52..9.36, y=5.00..7.72)
     _add_round_box(slide, 3.52, 5.00, 5.84, 2.72, fill_rgb=C_BLUSH_BG, line_rgb=None, adj=0.05)
-    _add_textbox(slide, 3.68, 5.10, 5.50, 0.36, [("动态演化邻域序列（t₁ → t₄）", 12.2, True, C_ROSE_TXT)], align=PP_ALIGN.LEFT)
+    _add_textbox(slide, 3.68, 5.10, 5.50, 0.36, [(lp.get("sub_title", "动态演化邻域序列（t₁ → t₄）"), 12.2, True, C_ROSE_TXT)], align=PP_ALIGN.LEFT)
     snap_xs = [4.26, 5.68, 7.10, 8.52]
+    sub_items = lp.get("sub_items")
     for i, sx in enumerate(snap_xs):
-        hi = i == 2
+        if sub_items and i < len(sub_items):
+            item = sub_items[i]
+            hi = bool(item.get("highlight", False))
+            t_lbl = item.get("title", f"t{i + 1}")
+            s_lbl = item.get("sub", "")
+        else:
+            hi = i == 2
+            t_lbl = f"t{i + 1}"
+            s_lbl = "演化峰 ↑" if hi else f"{i + 2} 节点"
         oval = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(sx - 0.58), Inches(5.68), Inches(1.16), Inches(1.68))
         oval.fill.solid()
         oval.fill.fore_color.rgb = C_CORAL_BG if hi else C_WHITE
@@ -842,7 +851,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
             5.86,
             1.04,
             1.30,
-            [(f"t{i + 1}", 11.5, True, C_RED if hi else C_DARK), ("演化峰 ↑" if hi else f"{i + 2} 节点", 9.8, hi, C_RED if hi else C_GRAY)],
+            [(t_lbl, 11.5, True, C_RED if hi else C_DARK), (s_lbl, 9.8, hi, C_RED if hi else C_GRAY)],
         )
         if i < 3:
             _add_arrow(slide, sx + 0.60, 6.52, snap_xs[i + 1] - 0.60, 6.52, color=C_BLUE_EDGE, pt=1.15, sz="sm")
@@ -863,7 +872,8 @@ def cmd_demo(args: argparse.Namespace) -> int:
         0.96,
         [(mm["student_title"], 12.0, True, C_BLACK), (mm["student_sub"], 9.5, False, C_BLUE_EDGE)],
     )
-    _add_textbox(slide, 11.42, 2.74, 0.36, 0.34, [("🔥", 13.0, False, C_BLACK)])
+    if mm.get("student_badge"):
+        _add_textbox(slide, 11.34, 2.74, 0.48, 0.30, [(mm["student_badge"], 9.0, True, C_RED)])
 
     # Shared pill
     _add_round_box(slide, 9.94, 4.16, 1.62, 0.30, fill_rgb=C_BLUE_SOFT, line_rgb=C_BLUE_EDGE, line_pt=0.9, adj=0.35)
@@ -879,7 +889,8 @@ def cmd_demo(args: argparse.Namespace) -> int:
         0.96,
         [(mm["teacher_title"], 12.0, True, C_BLACK), (mm["teacher_sub"], 9.5, False, C_GRAY)],
     )
-    _add_textbox(slide, 11.42, 4.48, 0.36, 0.34, [("❄️", 13.0, False, C_BLACK)])
+    if mm.get("teacher_badge"):
+        _add_textbox(slide, 11.34, 4.48, 0.48, 0.30, [(mm["teacher_badge"], 9.0, True, C_BLUE_EDGE)])
 
     # Alignment box
     _add_arrow(slide, 11.78, 3.44, 12.18, 4.02, color=C_BLACK, pt=1.5)
@@ -888,9 +899,9 @@ def cmd_demo(args: argparse.Namespace) -> int:
     _add_textbox(slide, 12.28, 3.20, 2.32, 0.34, [(mm["align_title"], 12.0, True, C_BLUE_EDGE)])
     # Pictorial mini KL bars (normal token low vs turning token high)
     _add_round_box(slide, 12.36, 3.64, 2.16, 0.56, fill_rgb=C_BLUE_SOFT, line_rgb=C_BLUE_EDGE, line_pt=0.8, adj=0.15)
-    _add_textbox(slide, 12.42, 3.68, 2.04, 0.48, [("常规词元 · 低散度", 9.8, False, C_DARK)])
+    _add_textbox(slide, 12.42, 3.68, 2.04, 0.48, [(mm.get("align_top", "常规词元 · 低散度"), 9.8, False, C_DARK)])
     _add_round_box(slide, 12.36, 4.30, 2.16, 0.56, fill_rgb=C_CORAL_BG, line_rgb=C_CORAL_LN, line_pt=1.0, adj=0.15)
-    _add_textbox(slide, 12.42, 4.34, 2.04, 0.48, [("转折词元 · 高散度 ↑", 9.8, True, C_RED)])
+    _add_textbox(slide, 12.42, 4.34, 2.04, 0.48, [(mm.get("align_bot", "转折词元 · 高散度 ↑"), 9.8, True, C_RED)])
     _add_round_box(slide, 12.44, 5.00, 2.00, 0.36, fill_rgb=C_GREEN_PILL, line_rgb=C_GREEN_LN, line_pt=0.85, adj=0.35)
     _add_textbox(slide, 12.48, 5.02, 1.92, 0.32, [(mm["align_pill"], 9.5, True, C_GREEN_TXT)])
 
