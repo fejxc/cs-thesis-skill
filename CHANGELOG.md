@@ -2,6 +2,14 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [zstu-master-word] - 2026-12-21
+
+### Upgraded `thesis-figures-master` (domain-agnostic design system absorbed from `figo-site` / `PaperHarness`)
+- **Added `references/figo-design-system.md`**: unified, domain-agnostic visual standard across all CS areas — 4 exact palettes (`studio-pastel` 4-depth ramp, `okabe-ito`, `tol-muted`, `ggsci-npg`) with 70% white-mix pastel fills + near-black `#11161D`/`#222222` ink; 4 CS-domain visual-motif lookup tables (Agent/NLP/IR, Generative/Optimization, Vision/Multimodal/3D, AI4Science/Graph/Systems); layout/orthogonal-arrow/proportion rules; "spec-first + no-empty-boxes" 4-part AI blueprint & English→Chinese draft prompt templates; and general blind-review topology + A4 print + grayscale `convert("L")` QA gates.
+- **`references/overview-visual-spec.md` & `references/method-figure-three-tracks.md`**: removed thesis-specific examples, cross-referenced `figo-design-system.md`, and added concise domain-agnostic motif rows (layered blocks/binary mask, grouped bar/residual ratio, corner `×` drop badge, proportional fusion bars).
+- **`references/matplotlib-vector-recipe.md`**: added `Songti SC` missing en-dash `–` (`U+2013`) glyph warning fix (use ASCII `-`).
+- **`SKILL.md`**: linked `figo-design-system.md` and tightened acceptance gate (full-width punctuation, 0 glyph warnings, near-black ink, topology & granularity symmetry, grayscale B&W print verification).
+
 ## [zstu-master-word] - 2026-12-19
 
 ### Synced from upstream `v0.7.1` & `v0.7.2` (adapted for Master's + Chinese Word flow)
