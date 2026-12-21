@@ -16,7 +16,7 @@ description: Use when planning, structuring, titling, writing, or diagramming a 
 | 技能 | 路径 | 职责 |
 |------|------|------|
 | `thesis-writing-master` | `skills/thesis-writing-master/SKILL.md` | **写作全流程**：S0 主线头脑风暴 → S1 定题 → S2 定纲（纯三级目录/四重镜像）→ S4 相关工作与文献实查 → S5 绪论 → S7 方法章（X.1–X.2）→ S8 实验章（X.3–X.4）→ S9 总结/摘要/全文一致性终检 |
-| `thesis-figures-master` | `skills/thesis-figures-master/SKILL.md` | **四类配图**：A 研究总图（.pptx/.drawio）、B 关键问题图、C 方法框架图、D 实验矢量图（matplotlib 统一宋体+Times 配方），对接浙理工图题/编号规范 |
+| `thesis-figures-master` | `skills/thesis-figures-master/SKILL.md` | **四类配图**：A 研究总图、B 关键问题图、C 方法框架图、D 实验矢量图；严格三色板、1:1 原生 PPTX 与自动终审门禁，对接浙理工图题/编号规范 |
 
 **格式落地**：样式/三线表/图题/公式编号/GB-T 7714 排版与核查由 **zstu-thesis-docx-skill**（`~/.agents/skills/zstu-thesis-docx-skill/`）执行，最终以 `python3 scripts/check_zstu_format.py 论文.docx` 通过为准。
 

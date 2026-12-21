@@ -4,6 +4,14 @@ All notable changes to `cs-thesis-skill` will be documented in this file.
 
 ## [zstu-master-word] - 2026-12-21
 
+### Added figure export and blind-review audit gates
+- Added the strict navy/teal/brick palette, architecture-diagram noise exclusions, median font-size `>=8.0 pt` and minimum `>=7.0 pt`, Songti SC glyph restrictions (`•` and `–` avoided), and Mathtext `\leq` guidance to `thesis-figures-master`.
+- Bundled shared visual primitives, native OOXML PPTX builder, a blank single-slide PPTX shell, and the 1:1 Matplotlib-to-PPTX exporter under `skills/thesis-figures-master/scripts/_shared/`. Removed thesis-specific font and template paths.
+- Added `skills/thesis-figures-master/scripts/audit_all_figures.py` for font distributions, source noise markers, HSV hue consistency, grayscale/PDF/SVG/PPTX companion files, 4x5 contact sheets, and batch PPTX audits.
+- Updated project documentation and reference notices so earlier multi-palette examples do not override the current three-hue standard.
+
+## [zstu-master-word] - 2026-12-21
+
 ### Upgraded `thesis-figures-master` (domain-agnostic design system absorbed from `figo-site` / `PaperHarness`)
 - **Added `references/figo-design-system.md`**: unified, domain-agnostic visual standard across all CS areas — 4 exact palettes (`studio-pastel` 4-depth ramp, `okabe-ito`, `tol-muted`, `ggsci-npg`) with 70% white-mix pastel fills + near-black `#11161D`/`#222222` ink; 4 CS-domain visual-motif lookup tables (Agent/NLP/IR, Generative/Optimization, Vision/Multimodal/3D, AI4Science/Graph/Systems); layout/orthogonal-arrow/proportion rules; "spec-first + no-empty-boxes" 4-part AI blueprint & English→Chinese draft prompt templates; and general blind-review topology + A4 print + grayscale `convert("L")` QA gates.
 - **`references/overview-visual-spec.md` & `references/method-figure-three-tracks.md`**: removed thesis-specific examples, cross-referenced `figo-design-system.md`, and added concise domain-agnostic motif rows (layered blocks/binary mask, grouped bar/residual ratio, corner `×` drop badge, proportional fusion bars).

@@ -36,7 +36,7 @@
 | A 研究总图 | 绪论总图 / 技术路线图（三层纵轴 + 递进红箭头） | 原生可编辑 `.pptx` + `.drawio` | `scripts/generate_thesis_overview.py` + JSON（硕士 3 列示例内置） |
 | B 关键问题图 | 各章 `X.1` 配图（三骨架选型、视觉隐喻库、原图汉化） | `.pptx` → PDF/PNG | `scripts/generate_chapter_problem_figure.py` |
 | C 方法框架图 | 各章 `X.2` 总图（三轨构建、宋体+Times 衬线统一、600 DPI STIX 公式） | `.pptx` → PDF/PNG | `scripts/method_pptx_toolkit.py`（audit/fix-fonts/render-latex/merge） |
-| D 实验矢量图 | 曲线/柱状/气泡等结果图（真实数据驱动） | matplotlib 300 DPI 矢量 PDF/PNG | 宋体+Times+STIX 配方 + 四类防碰撞规范（`references/matplotlib-vector-recipe.md`） |
+| D 实验矢量图 | 曲线/柱状/气泡等结果图（真实数据驱动） | 300 DPI PNG、灰度 PNG、PDF、SVG、1:1 原生 PPTX | 三色板与共享图元；`skills/thesis-figures-master/scripts/audit_all_figures.py` 一键终审 |
 
 ![硕士论文研究总图示例](img/example-master-overview.png)
 
@@ -120,6 +120,14 @@ cs-thesis-skill/
 ```
 
 ## 维护
+
+论文项目的配图终审命令：
+
+```bash
+python3 skills/thesis-figures-master/scripts/audit_all_figures.py --root /path/to/thesis/figures
+```
+
+该命令生成 4×5 全图拼图，并检查字号、源文件去噪、色相、成品配套文件和 PPTX OOXML 结构。
 
 ```bash
 python3 scripts/check_skill_integrity.py   # 结构与引用完整性校验
