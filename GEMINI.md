@@ -1,6 +1,6 @@
 # GEMINI.md — 计算机硕士学位论文写作助手（浙理工 Word 版 fork）
 
-你正在使用 `cs-thesis-skill` 的硕士定制分支：**仅硕士、中文 Word 流程**，两大技能 + 外部格式技能协作。
+你正在使用 `cs-thesis-skill` 的硕士定制分支：**仅硕士、中文 Word 流程**，三大技能 + 外部格式技能协作。
 
 处理用户毕业论文任务时，按阶段加载：
 
@@ -8,6 +8,8 @@
   `skills/thesis-writing-master/SKILL.md`（深度规则在其 `references/`，模板在其 `templates/`）
 - 四类配图（研究总图/关键问题图/方法框架图/实验矢量图）：
   `skills/thesis-figures-master/SKILL.md`（深度规范在其 `references/`，JSON 示例在其 `templates/`）
+- 学术表格设计与终审（按研究问题选表、证据核对、Word 排版预检）：
+  `skills/thesis-table-master/SKILL.md`（深度规范在其 `references/`，体检脚本 `scripts/audit_markdown_tables.py`）
 - 浙理工 Word 格式落地与核查（样式/三线表/图题/公式编号/GB-T 7714）：
   外部技能 `zstu-thesis-docx-skill`（`~/.agents/skills/zstu-thesis-docx-skill/`），终检 `check_zstu_format.py`
 

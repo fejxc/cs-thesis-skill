@@ -2,6 +2,12 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [zstu-master-word] - 2026-12-24
+
+### Added thesis-table-master
+- Added reusable table structures, evidence review and template-based Word layout guidance.
+- Added Markdown checks for numbered and unnumbered pipe tables with optional column and note length warnings.
+
 ## [zstu-master-word] - 2026-12-21
 
 ### Added figure export and blind-review audit gates

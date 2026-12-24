@@ -1,6 +1,6 @@
 ---
 name: cs-thesis-skill
-description: Use when planning, structuring, titling, writing, or diagramming a Chinese CS Master's thesis (计算机硕士学位论文) for the ZSTU Word flow (浙江理工大学) — routes to thesis-writing-master (主线/定题/定纲/各章写作/文献核验/一致性) and thesis-figures-master (总图/关键问题图/方法图/实验矢量图). Master's-only fork; Word formatting lands via zstu-thesis-docx-skill.
+description: Use when planning, structuring, titling, writing, diagramming, or designing/auditing tables for a Chinese CS Master's thesis (计算机硕士学位论文) in the ZSTU Word flow (浙江理工大学) — routes to thesis-writing-master (主线/定题/定纲/各章写作/文献核验/一致性), thesis-figures-master (总图/关键问题图/方法图/实验矢量图), and thesis-table-master (表格设计/数据与表注核对/Word 排版预检). Master's-only fork; Word formatting lands via zstu-thesis-docx-skill.
 ---
 
 # 计算机硕士学位论文写作助手 — 浙理工 Word 版 (`cs-thesis-skill` fork)
@@ -8,15 +8,16 @@ description: Use when planning, structuring, titling, writing, or diagramming a 
 > **本仓库为 [SiweiPro/cs-thesis-skill](https://github.com/SiweiPro/cs-thesis-skill) 的硕士定制 fork**：
 > - 只保留**硕士**场景（2~3 项工作、5~6 章制），移除全部博士专属内容与体量假设；
 > - 写作类模块从 LaTeX/Overleaf 流程改造为**中文 Word 流程**（LaTeX 专属手段已剥离为等价 Word 建议）；
-> - 原分散的绘图/写作技能**各合并为一个总技能**，并对接 [zstu-thesis-docx-skill](https://github.com/fejxc/zstu-thesis-docx-skill)（浙理工格式落地与核查）。
+> - 聚合为三大总技能（写作 + 配图 + 表格），并对接 [zstu-thesis-docx-skill](https://github.com/fejxc/zstu-thesis-docx-skill)（浙理工格式落地与核查）。
 > 上游新增模块可按需 cherry-pick 回本 fork。
 
-## 两大技能
+## 三大技能
 
 | 技能 | 路径 | 职责 |
 |------|------|------|
 | `thesis-writing-master` | `skills/thesis-writing-master/SKILL.md` | **写作全流程**：S0 主线头脑风暴 → S1 定题 → S2 定纲（纯三级目录/四重镜像）→ S4 相关工作与文献实查 → S5 绪论 → S7 方法章（X.1–X.2）→ S8 实验章（X.3–X.4）→ S9 总结/摘要/全文一致性终检 |
 | `thesis-figures-master` | `skills/thesis-figures-master/SKILL.md` | **四类配图**：A 研究总图、B 关键问题图、C 方法框架图、D 实验矢量图；严格三色板、1:1 原生 PPTX 与自动终审门禁，对接浙理工图题/编号规范 |
+| `thesis-table-master` | `skills/thesis-table-master/SKILL.md` | 按研究问题选表，核对数据与表注，预检 Word 排版。Markdown 结构检查见 `skills/thesis-table-master/scripts/audit_markdown_tables.py` |
 
 **格式落地**：样式/三线表/图题/公式编号/GB-T 7714 排版与核查由 **zstu-thesis-docx-skill**（`~/.agents/skills/zstu-thesis-docx-skill/`）执行，最终以 `python3 scripts/check_zstu_format.py 论文.docx` 通过为准。
 

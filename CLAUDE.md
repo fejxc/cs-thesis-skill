@@ -18,6 +18,7 @@ Key deviations from upstream:
 |------|------|
 | `skills/thesis-writing-master/` | Full writing pipeline S0→S9: storyline brainstorming, title formulation, master's outline (5/6 chapters, strict 3-level TOC, four-way mirror alignment), Chapter 2 related work + twin ✓/✗ tables + 100% citation verification (`scripts/verify_bib_references.py`), Chapter 1 intro (five-step background, twin tables, 3-paragraph challenges, anti-plagiarism roadmap), method chapters X.1–X.2 (paper-to-thesis adaptation, 7-point math audit, jargon-to-plain-language rewrites), experiment chapters X.3–X.4 (anonymization, terminology lock with X.2, two-paragraph summary), conclusion/abstract/whole-thesis consistency audit. Deep rules in `references/`, templates in `templates/`. |
 | `skills/thesis-figures-master/` | All figure types: A) master overview diagram (JSON → editable `.pptx`/`.drawio` via `scripts/generate_thesis_overview.py`), B) per-chapter key-problem figures (3 skeletons, visual metaphors, faithful localization), C) method framework figures (three-track construction, serif typography, OOXML fidelity via `scripts/method_pptx_toolkit.py`), D) experiment vector charts (matplotlib Songti SC + Times New Roman + STIX recipe, four collision-proof patterns). References cover palette, layouts, OOXML pitfalls, matplotlib recipes. |
+| `skills/thesis-table-master/` | Table design by research question, evidence and note review, Markdown structure checks and Word layout guidance. |
 
 Stage router: see `SKILL.md`. Stage gates: `plan-template/stage-gates.md`.
 

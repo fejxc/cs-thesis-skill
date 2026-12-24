@@ -35,6 +35,7 @@ REQUIRED_FILES = [
 EXPECTED_SKILLS = [
     "thesis-writing-master",
     "thesis-figures-master",
+    "thesis-table-master",
 ]
 
 PRIVACY_PATTERNS = [

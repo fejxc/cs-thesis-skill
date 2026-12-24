@@ -9,12 +9,12 @@
 |---|---|
 | **仅硕士** | 聚焦硕士场景（2~3 项工作、5~6 章制），移除博士专属体量假设与 7 章制内容；硕博差异化表述收敛为硕士口径 |
 | **Word 流程** | 写作类模块中的 LaTeX/Overleaf 专属手段（sidewaystable、wraptable、FloatBarrier、flushbottom 拼图质检、TeX Live 对标等）全部剥离，替换为 Word 等价建议；保留的写作铁律（口径锁死、脱敏、双表、三段式、防查重、数学自检、语体规范）与平台无关 |
-| **两大总技能** | 原 11 个分散技能合并为 `thesis-writing-master`（写作全流程）+ `thesis-figures-master`（四类配图），规则深度下沉到各自 `references/` |
-| **对接浙理工格式技能** | Word 格式落地（样式/三线表/图题/公式编号/GB-T 7714/格式核查）由 [zstu-thesis-docx-skill](https://github.com/fejxc/zstu-thesis-docx-skill)（浙理工《研究生学位论文模板2026年4月.doc》）承担，三技能分工明确互不越权 |
+| **三大总技能** | 聚合为 `thesis-writing-master`（写作全流程）+ `thesis-figures-master`（四类配图）+ `thesis-table-master`（学术表格设计与核查），规则深度下沉到各自 `references/` |
+| **对接浙理工格式技能** | Word 格式落地（样式/三线表/图题/公式编号/GB-T 7714/格式核查）由 [zstu-thesis-docx-skill](https://github.com/fejxc/zstu-thesis-docx-skill)（浙理工《研究生学位论文模板2026年4月.doc》）承担，各技能分工明确互不越权 |
 
 保留的上游资产：全部生成与校验脚本（`generate_thesis_overview.py`、`generate_chapter_problem_figure.py`、`method_pptx_toolkit.py`、`verify_bib_references.py`、`init_thesis_plan.sh`）、绘图 references（视觉规范/三骨架/三轨构建/视觉隐喻/OOXML 排雷/matplotlib 配方）、JSON 示例模板、规划目录模板。
 
-## 两大技能
+## 三大技能
 
 ### `thesis-writing-master` — 写作全流程
 
@@ -43,6 +43,16 @@
 ![关键问题配图示例](img/example-chapter-problem-2x3.png)
 
 ![方法框架图示例](img/example-chapter-method.png)
+
+### `thesis-table-master` — 表格设计与核查
+
+按研究问题选择[表格结构](skills/thesis-table-master/references/table-archetypes.md)，核对单位、比较条件、缺失值和引用。表数、行列和排序随内容调整，Word 格式遵循学校模板。
+
+```bash
+python3 skills/thesis-table-master/scripts/audit_markdown_tables.py chapter.md
+```
+
+默认检查管道表格的结构并提示精度或缺失标记问题。可用 `--max-cols` 与 `--max-note-chars` 设置项目提醒阈值。
 
 ## 阶段路由
 
@@ -102,6 +112,7 @@ cs-thesis-skill/
 │   │   ├── SKILL.md
 │   │   ├── references/                     # 8 份深度规则文档
 │   │   └── templates/                      # 硕士目录模板 + 设计依据模板
+│   ├── thesis-table-master/                # 表型、表达与排版参考及 Markdown 检查脚本
 │   └── thesis-figures-master/              # 绘图总技能（工作流 A–D）
 │       ├── SKILL.md
 │       ├── references/                     # 视觉规范/骨架/三轨/隐喻/OOXML/matplotlib 配方
