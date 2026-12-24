@@ -46,7 +46,7 @@
 
 ### `thesis-table-master` — 表格设计与核查
 
-按研究问题选择[表格结构](skills/thesis-table-master/references/table-archetypes.md)，核对单位、比较条件、缺失值和引用。表数、行列和排序随内容调整，Word 格式遵循学校模板。
+按研究问题选择[表格结构](skills/thesis-table-master/references/table-archetypes.md)，核对数据集、任务与指标术语、单位、比较条件、缺失值和引用。实验章参考 Word 分页、案例轨迹和消融图选型建议，表格格式遵循学校模板。
 
 ```bash
 python3 skills/thesis-table-master/scripts/audit_markdown_tables.py chapter.md

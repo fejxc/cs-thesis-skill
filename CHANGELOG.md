@@ -4,6 +4,14 @@ All notable changes to `cs-thesis-skill` will be documented in this file.
 
 ## [zstu-master-word] - 2026-12-24
 
+### Adapted upstream v0.7.3 experiment-writing improvements for Word
+- Clarified the distinction between evaluation datasets, tasks, and metrics, and added concise Chinese group-header and acronym guidance.
+- Added evidence-based case-trace table advice, Word page-fit and continuation guidance, and ablation chart selection by the number of measured variants.
+- Added a four-configuration ablation chart option when both single-module variants, the baseline, and the complete method have measured results.
+- Kept punctuation cleanup contextual and omitted LaTeX-only `[t!]` float instructions and fixed column-width ratios.
+
+## [zstu-master-word] - 2026-12-24
+
 ### Added thesis-table-master
 - Added reusable table structures, evidence review and template-based Word layout guidance.
 - Added Markdown checks for numbered and unnumbered pipe tables with optional column and note length warnings.

@@ -8,7 +8,7 @@
 
 | 技能 | 路径 | 用途 |
 |------|------|------|
-| `thesis-writing-master` | `skills/thesis-writing-master/SKILL.md` | 写作全流程总技能：S0 头脑风暴（递进主线/科学问题/盲审防御）→ S1 定题（五铁律/术语排雷）→ S2 定纲（硕士 5/6 章制、纯三级、四重镜像）→ S4 相关工作（同构双表、100% 文献实查 `verify_bib_references.py`）→ S5 绪论（五步走/双表/三段式/防查重）→ S7 方法章（小论文改造/数学 7 项自检/去黑话）→ S8 实验章（脱敏/口径锁死/两段式小结）→ S9 总结、摘要与全文一致性终检。深度规则在 `references/`，模板在 `templates/` |
+| `thesis-writing-master` | `skills/thesis-writing-master/SKILL.md` | 写作全流程总技能：S0 头脑风暴→S1 定题→S2 定纲→S4 相关工作→S5 绪论→S7 方法章→S8 实验章（数据集/任务/指标术语、Word 表图分页、案例轨迹与消融呈现）→S9 总结、摘要与全文一致性终检。深度规则在 `references/`，模板在 `templates/` |
 | `thesis-figures-master` | `skills/thesis-figures-master/SKILL.md` | 绘图总技能：A 研究总图；B 关键问题图；C 方法框架图；D 实验矢量图；统一藏青/青绿/砖红色板、共享图元、1:1 原生 PPTX 导出及 `skills/thesis-figures-master/scripts/audit_all_figures.py` 六项终审门禁 |
 | `thesis-table-master` | `skills/thesis-table-master/SKILL.md` | 按研究问题选表，核对数据与表注，预检 Word 排版。Markdown 结构检查见 `skills/thesis-table-master/scripts/audit_markdown_tables.py` |
 
